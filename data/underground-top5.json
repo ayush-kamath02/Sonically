@@ -1,43 +1,43 @@
 {
-  "fetchedAt": "2026-12-01T16:23:24Z",
+  "fetchedAt": "2026-12-16T10:08:34Z",
   "source": "Spotify Fresh Finds Hip-Hop",
   "sourceUrl": "https://open.spotify.com/playlist/37i9dQZF1DWW4igXXl2Qkp",
   "note": "Top 5 on Spotify's editorial Fresh Finds Hip-Hop playlist: new hip-hop from independent artists.",
   "songs": [
     {
       "rank": 1,
-      "title": "I'm Good",
-      "artist": "SparkTheGreat, 2KYAYO",
-      "spotifyUrl": "https://open.spotify.com/track/1jJvJjndEogv7O2S1UEuKg",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020a866fa50d31d1b5a729dfa9"
+      "title": "WTF GOIN (feat. 21 Savage)",
+      "artist": "Belly Gang Kushington, 21 Savage",
+      "spotifyUrl": "https://open.spotify.com/track/0a5qYlqZgVqynD4lsGwvPT",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02d3e3be06cf0c3a421f20f50a"
     },
     {
       "rank": 2,
-      "title": "Acting Like You Kanye",
-      "artist": "Raud",
-      "spotifyUrl": "https://open.spotify.com/track/0a1SVxFIghCTo0TynJn2rG",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02da1dea1fe6f7fca3e43bca5d"
+      "title": "Floor",
+      "artist": "Trim",
+      "spotifyUrl": "https://open.spotify.com/track/6Oea18ZwpdpWOV5cPpdsPo",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02fe7f579694b0792c75b2d213"
     },
     {
       "rank": 3,
-      "title": "Earn Ya Rank",
-      "artist": "Spazz Vet",
-      "spotifyUrl": "https://open.spotify.com/track/5fZqbCKt3Uyf82bP4NhE1T",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e021ba9fe37c2dddf58a138b82f"
+      "title": "Stranger",
+      "artist": "PayGotti",
+      "spotifyUrl": "https://open.spotify.com/track/5WjRUyqpHrj2DuTOVdDg2d",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e021dc1101a17499d1186c25d3a"
     },
     {
       "rank": 4,
-      "title": "Bounce it",
-      "artist": "Biggs money",
-      "spotifyUrl": "https://open.spotify.com/track/67equBMZP0lKaPAY0HivB4",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02d9ee7aae08410683d1ee95b4"
+      "title": "BANKS HOUSE",
+      "artist": "Fatt Smaxk",
+      "spotifyUrl": "https://open.spotify.com/track/343vv9P4uUcG62UlpMOvUI",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02748c9208eb226cf30295fb42"
     },
     {
       "rank": 5,
-      "title": "fun wit",
-      "artist": "saveaj",
-      "spotifyUrl": "https://open.spotify.com/track/69rGqcHlyQnhS9lDvc5hz9",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0284e926e36b956faf2d29c8c7"
+      "title": "MONDAY TO SUNDAY",
+      "artist": "Mark Lux, Kalan.FrFr",
+      "spotifyUrl": "https://open.spotify.com/track/6SLgQQSONZBJcRJj2NU01D",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0246fec4b724ce41c97d55a9dc"
     }
   ]
 }
