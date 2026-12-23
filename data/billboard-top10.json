@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T19:24:34Z",
+  "fetchedAt": "2026-12-23T03:12:25Z",
   "source": "https://www.billboard.com/charts/",
   "note": "Parsed from Billboard's public chart pages. Spotify links are exact track URLs when SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET are set, otherwise a Spotify search for the title and artist.",
   "charts": {
@@ -9,7 +9,7 @@
       "name": "Billboard Hot 100",
       "slug": "hot-100",
       "url": "https://www.billboard.com/charts/hot-100/",
-      "date": "2026-12-19",
+      "date": "2026-12-26",
       "songs": [
         {
           "rank": 1,
@@ -20,17 +20,17 @@
         },
         {
           "rank": 2,
-          "title": "Last Christmas",
-          "artist": "Wham!",
-          "image": "https://charts-static.billboard.com/img/1998/01/wham-pyz-lastchristmas-xhm-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Last%20Christmas%20Wham%21"
-        },
-        {
-          "rank": 3,
           "title": "Jingle Bell Rock",
           "artist": "Bobby Helms",
           "image": "https://charts-static.billboard.com/img/1958/12/bobby-helms-elv-jinglebellrock-dkg-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/Jingle%20Bell%20Rock%20Bobby%20Helms"
+        },
+        {
+          "rank": 3,
+          "title": "Last Christmas",
+          "artist": "Wham!",
+          "image": "https://charts-static.billboard.com/img/1998/01/wham-pyz-lastchristmas-xhm-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Last%20Christmas%20Wham%21"
         },
         {
           "rank": 4,
@@ -41,17 +41,17 @@
         },
         {
           "rank": 5,
-          "title": "It's The Most Wonderful Time Of The Year",
-          "artist": "Andy Williams",
-          "image": "https://charts-static.billboard.com/img/2001/12/andy-williams-6it-itsthemostwonderfultimeoftheyear-8ww-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/It%27s%20The%20Most%20Wonderful%20Time%20Of%20The%20Year%20Andy%20Williams"
-        },
-        {
-          "rank": 6,
           "title": "Santa Tell Me",
           "artist": "Ariana Grande",
           "image": "https://charts-static.billboard.com/img/2014/12/ariana-grande-i9s-santatellme-st8-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/Santa%20Tell%20Me%20Ariana%20Grande"
+        },
+        {
+          "rank": 6,
+          "title": "It's The Most Wonderful Time Of The Year",
+          "artist": "Andy Williams",
+          "image": "https://charts-static.billboard.com/img/2001/12/andy-williams-6it-itsthemostwonderfultimeoftheyear-8ww-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/It%27s%20The%20Most%20Wonderful%20Time%20Of%20The%20Year%20Andy%20Williams"
         },
         {
           "rank": 7,
@@ -89,42 +89,42 @@
       "name": "Hot Rap Songs",
       "slug": "rap-song",
       "url": "https://www.billboard.com/charts/rap-song/",
-      "date": "2026-12-19",
+      "date": "2026-12-26",
       "songs": [
         {
           "rank": 1,
+          "title": "Janice STFU",
+          "artist": "Drake",
+          "image": "https://charts-static.billboard.com/img/2009/04/drake-v3o-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Janice%20STFU%20Drake"
+        },
+        {
+          "rank": 2,
           "title": "MSG",
           "artist": "Don Toliver Featuring SZA",
           "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/MSG%20Don%20Toliver%20Featuring%20SZA"
         },
         {
-          "rank": 2,
-          "title": "Centerstage",
-          "artist": "Don Toliver Featuring Roy Blair",
-          "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Centerstage%20Don%20Toliver%20Featuring%20Roy%20Blair"
-        },
-        {
           "rank": 3,
-          "title": "$100,000,000",
-          "artist": "Don Toliver",
-          "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/%24100%2C000%2C000%20Don%20Toliver"
+          "title": "Dead Fresh",
+          "artist": "Lil Baby",
+          "image": "https://charts-static.billboard.com/img/2026/07/lilbaby-kyx-deadfresh-hs7-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Dead%20Fresh%20Lil%20Baby"
         },
         {
           "rank": 4,
+          "title": "WTF GOIN",
+          "artist": "Belly Gang Kushington & 21 Savage",
+          "image": "https://charts-static.billboard.com/img/2026/08/wtf-goin---singleksg-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/WTF%20GOIN%20Belly%20Gang%20Kushington%20%26%2021%20Savage"
+        },
+        {
+          "rank": 5,
           "title": "Party With The Boys",
           "artist": "Don Toliver",
           "image": "https://charts-static.billboard.com/img/2026/11/party-with-the-boys---singlevp6-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/Party%20With%20The%20Boys%20Don%20Toliver"
-        },
-        {
-          "rank": 5,
-          "title": "2 Much $",
-          "artist": "Don Toliver Featuring The-Dream",
-          "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/2%20Much%20%24%20Don%20Toliver%20Featuring%20The-Dream"
         },
         {
           "rank": 6,
@@ -135,31 +135,31 @@
         },
         {
           "rank": 7,
-          "title": "Janice STFU",
-          "artist": "Drake",
-          "image": "https://charts-static.billboard.com/img/2009/04/drake-v3o-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Janice%20STFU%20Drake"
+          "title": "$100,000,000",
+          "artist": "Don Toliver",
+          "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/%24100%2C000%2C000%20Don%20Toliver"
         },
         {
           "rank": 8,
-          "title": "New Life",
-          "artist": "Don Toliver Featuring Ye",
+          "title": "Centerstage",
+          "artist": "Don Toliver Featuring Roy Blair",
           "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/New%20Life%20Don%20Toliver%20Featuring%20Ye"
+          "spotifyUrl": "https://open.spotify.com/search/Centerstage%20Don%20Toliver%20Featuring%20Roy%20Blair"
         },
         {
           "rank": 9,
-          "title": "Creme Brulee",
-          "artist": "Don Toliver Featuring YoungBoy Never Broke Again",
+          "title": "2 Much $",
+          "artist": "Don Toliver Featuring The-Dream",
           "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Creme%20Brulee%20Don%20Toliver%20Featuring%20YoungBoy%20Never%20Broke%20Again"
+          "spotifyUrl": "https://open.spotify.com/search/2%20Much%20%24%20Don%20Toliver%20Featuring%20The-Dream"
         },
         {
           "rank": 10,
-          "title": "Are You In Love?",
-          "artist": "Don Toliver",
-          "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Are%20You%20In%20Love%3F%20Don%20Toliver"
+          "title": "Cold Shoulder",
+          "artist": "Drake, Don Toliver & Yebba",
+          "image": "https://charts-static.billboard.com/img/2009/04/drake-v3o-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Cold%20Shoulder%20Drake%2C%20Don%20Toliver%20%26%20Yebba"
         }
       ]
     },
@@ -169,7 +169,7 @@
       "name": "Pop Airplay",
       "slug": "pop-songs",
       "url": "https://www.billboard.com/charts/pop-songs/",
-      "date": "2026-12-19",
+      "date": "2026-12-26",
       "songs": [
         {
           "rank": 1,
@@ -180,10 +180,10 @@
         },
         {
           "rank": 2,
-          "title": "Dracula",
-          "artist": "Tame Impala & JENNIE",
-          "image": "https://charts-static.billboard.com/img/2025/10/tame-impala-nyr-dracula-dtm-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Dracula%20Tame%20Impala%20%26%20JENNIE"
+          "title": "Patient Zero",
+          "artist": "Taylor Swift",
+          "image": "https://charts-static.billboard.com/img/2026/10/patient-zero---singlete4-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Patient%20Zero%20Taylor%20Swift"
         },
         {
           "rank": 3,
@@ -194,10 +194,10 @@
         },
         {
           "rank": 4,
-          "title": "Patient Zero",
-          "artist": "Taylor Swift",
-          "image": "https://charts-static.billboard.com/img/2026/10/patient-zero---singlete4-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Patient%20Zero%20Taylor%20Swift"
+          "title": "Dracula",
+          "artist": "Tame Impala & JENNIE",
+          "image": "https://charts-static.billboard.com/img/2025/10/tame-impala-nyr-dracula-dtm-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Dracula%20Tame%20Impala%20%26%20JENNIE"
         },
         {
           "rank": 5,
@@ -208,38 +208,38 @@
         },
         {
           "rank": 6,
-          "title": "Stupid Song",
-          "artist": "Olivia Rodrigo",
-          "image": "https://charts-static.billboard.com/img/2026/09/r-38530044-1790515046-14137nq-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Stupid%20Song%20Olivia%20Rodrigo"
-        },
-        {
-          "rank": 7,
           "title": "Housewife",
           "artist": "Tate McRae",
           "image": "https://charts-static.billboard.com/img/2026/10/housewife---singlebzk-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/Housewife%20Tate%20McRae"
         },
         {
-          "rank": 8,
-          "title": "Hate That I Made You Love Me",
-          "artist": "Ariana Grande",
-          "image": "https://charts-static.billboard.com/img/2026/06/ariana-grande-i9s-hatethatimadeyouloveme-jv1-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Hate%20That%20I%20Made%20You%20Love%20Me%20Ariana%20Grande"
+          "rank": 7,
+          "title": "Nicole Kidman",
+          "artist": "ADELA",
+          "image": "https://charts-static.billboard.com/img/2026/05/adela-5nc-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Nicole%20Kidman%20ADELA"
         },
         {
-          "rank": 9,
+          "rank": 8,
           "title": "Boston",
           "artist": "Stella Lefty",
           "image": "https://charts-static.billboard.com/img/2026/04/stellalefty-5ru-boston-97g-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/Boston%20Stella%20Lefty"
         },
         {
-          "rank": 10,
-          "title": "Nicole Kidman",
+          "rank": 9,
+          "title": "Ain't In LA",
           "artist": "ADELA",
           "image": "https://charts-static.billboard.com/img/2026/05/adela-5nc-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Nicole%20Kidman%20ADELA"
+          "spotifyUrl": "https://open.spotify.com/search/Ain%27t%20In%20LA%20ADELA"
+        },
+        {
+          "rank": 10,
+          "title": "Hate That I Made You Love Me",
+          "artist": "Ariana Grande",
+          "image": "https://charts-static.billboard.com/img/2026/06/ariana-grande-i9s-hatethatimadeyouloveme-jv1-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Hate%20That%20I%20Made%20You%20Love%20Me%20Ariana%20Grande"
         }
       ]
     },
@@ -249,7 +249,7 @@
       "name": "Hot Country Songs",
       "slug": "country-songs",
       "url": "https://www.billboard.com/charts/country-songs/",
-      "date": "2026-12-19",
+      "date": "2026-12-26",
       "songs": [
         {
           "rank": 1,
@@ -288,17 +288,17 @@
         },
         {
           "rank": 6,
-          "title": "Been By Now",
-          "artist": "Morgan Wallen",
-          "image": "https://charts-static.billboard.com/img/2026/08/morgan-wallen-eos-beenbynow-r3j-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Been%20By%20Now%20Morgan%20Wallen"
-        },
-        {
-          "rank": 7,
           "title": "Loving Life Again",
           "artist": "Ella Langley",
           "image": "https://charts-static.billboard.com/img/2023/06/ellalangley-0yx-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/Loving%20Life%20Again%20Ella%20Langley"
+        },
+        {
+          "rank": 7,
+          "title": "Been By Now",
+          "artist": "Morgan Wallen",
+          "image": "https://charts-static.billboard.com/img/2026/08/morgan-wallen-eos-beenbynow-r3j-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Been%20By%20Now%20Morgan%20Wallen"
         },
         {
           "rank": 8,
