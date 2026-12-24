@@ -1,0 +1,13 @@
+version: 0.2                     # Buildspec format version CodeBuild expects
+
+phases:
+  build:                         # The one phase we need: zip the code and deploy it
+    commands:
+      - echo "Deploying Lambda code to $DEPLOY_ENV"   # Prints staging or prod in the build log ($DEPLOY_ENV comes from the pipeline action)
+      - (cd lambda/chatbot && zip -q -r ../../chatbot.zip .)       # Zips the ChatbotAI code; ( ) returns to the repo root afterwards
+      - (cd lambda/recommend && zip -q -r ../../recommend.zip .)   # Zips the PromptAI code the same way
+      - aws lambda update-function-code --function-name "$CHAT_FUNCTION" --zip-file fileb://chatbot.zip         # Uploads the ChatbotAI zip to lambdachatbotai or -staging
+      - aws lambda wait function-updated --function-name "$CHAT_FUNCTION"                                        # Waits until AWS finishes applying it
+      - aws lambda update-function-code --function-name "$RECOMMEND_FUNCTION" --zip-file fileb://recommend.zip   # Uploads the PromptAI zip to lambdapromptai or -staging
+      - aws lambda wait function-updated --function-name "$RECOMMEND_FUNCTION"                                   # Waits again
+      - aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"                      # Clears CloudFront's cache so the new site files show right away
