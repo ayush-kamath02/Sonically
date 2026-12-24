@@ -12,23 +12,34 @@ Flow:
      valence x energy, the same way the knowledge base's mood column is. If this
      step fails, the search goes on without targets.
   2. Retrieve: search the knowledge base for passages that match the mood.
-  3. Rank: read each passage's valence, energy, and mood values and put the
-     passages closest to the targets first. Passages without readable values keep
-     their search order, after the ones that have them.
-  4. Converse: ask the configured model to pick songs from the closest passages and
-     answer with JSON. Converse is Bedrock's model-independent chat API, so
-     MODEL_ID can be any Bedrock text model or inference profile.
-  5. Validate the model's JSON and return the shape in docs/api-contract.md:
+  3. Numbers score: each passage is a block of tab-separated CSV rows, and every row
+     is its own song. Each song's valence, energy, and mood are scored by how close
+     they are to the targets (1 = exact, 0 = DISTANCE_SCALE or further away). The
+     closest CANDIDATE_SONGS songs become the candidates.
+  4. Model score: the configured model chooses up to 15 songs (MODEL_PICKS) from the
+     candidates and gives each a 0-1 "fit" score for
+     what the numbers miss (the feeling and situation in the request, style and
+     genre, the taste profile, and how welcome a discovery it would be), with a
+     title, artist, and reason. Converse is Bedrock's model-independent chat API,
+     so MODEL_ID can be any Bedrock text model or inference profile.
+  5. Blend: final = NUMBERS_WEIGHT x numbers + (1 - NUMBERS_WEIGHT) x fit
+     (60/40 by default).
+  6. Pick: 8 songs (MAX_SONGS) are drawn at random from the best SAMPLE_POOL,
+     weighted by final score, so a repeated prompt gives a different mix while
+     the best matches stay the most likely. They are returned best first, in the
+     shape in docs/api-contract.md:
      { "moodTag": "chill", "targets": {...}, "songs": [{ "title", "artist", "reason" }] }
+     Without targets, or when no candidate has readable values, the model's fit
+     score decides alone.
 
 Environment variables:
   KNOWLEDGE_BASE_ID  required  The knowledge base ID (10 characters, from the Bedrock console)
   MODEL_ID           required  Model ID, inference profile ID, or ARN used to pick songs
   NUM_RESULTS        optional  Passages to retrieve (default 20, 1-25). Works for managed and vector knowledge bases
-  PROMPT_PASSAGES    optional  Closest passages shown to the model (default 12, 1-25)
-  MAX_SONGS          optional  Songs to return (default 6, 1-12)
-  MAX_TOKENS         optional  Output token limit for the model (default 800)
-  TEMPERATURE        optional  0-1 (default 0.5)
+  CANDIDATE_SONGS    optional  Closest songs shown to the model (default 30, 1-60)
+  NUMBERS_WEIGHT     optional  Share of the final score from the numbers, 0-1 (default 0.6; the model gets the rest)
+  MAX_TOKENS         optional  Output token limit for the model (default 2500; the model returns up to 15 scored songs)
+  TEMPERATURE        optional  0-1 (default 0.7, for some creativity in the model's scores)
   PROFILE_TABLE      optional  DynamoDB table of saved taste profiles. Unset = use only the request's profile
   PROFILE_KEY        optional  Partition key name of that table (default "userId")
 
@@ -47,6 +58,7 @@ import base64
 import json
 import logging
 import os
+import random
 import re
 
 import boto3
@@ -61,6 +73,7 @@ MAX_MOOD_CHARS = 200            # Same limit as the search box (index.html) and 
 MAX_PASSAGE_CHARS = 1500        # Per retrieved passage, to keep the prompt small
 PROFILE_LIST_LIMIT = 10         # Items kept from each taste-profile list
 PROFILE_LIST_FIELDS = ("genres", "artists", "avoid", "contexts")
+THROTTLE_CODES = {"ThrottlingException", "ServiceQuotaExceededException", "TooManyRequestsException"}
 
 # Audio features stored for each song in the knowledge base, all from 0.0 to 1.0.
 # The descriptions are given to the model when it estimates targets and picks songs.
@@ -69,6 +82,13 @@ FEATURE_DESCRIPTIONS = """- valence: the musical positiveness of a track. High v
 - energy: perceived intensity and activity. Energetic tracks feel fast, loud, and noisy (death metal is high); calm, quiet tracks are low (a Bach prelude).
 - mood: valence multiplied by energy."""
 ESTIMATED_FEATURES = ("valence", "energy")  # The model estimates these; mood is computed from them
+# Columns of the song CSV in the knowledge base. A passage is a block of its tab-separated rows,
+# and only the file's first chunk starts with the header row, so later chunks are read with these.
+CSV_COLUMNS = ("track_id", "artists", "album_name", "track_name", "popularity", "duration_ms", "explicit",
+               "danceability", "valence", "energy", "mood", "loudness", "mode", "speechiness",
+               "acousticness", "instrumentalness", "tempo", "track_genre")
+# Columns shown to the model for each candidate song, after its title and artist.
+SHOWN_COLUMNS = ("track_genre", "valence", "energy", "mood", "danceability", "acousticness", "tempo")
 TARGET_MAX_TOKENS = 200         # The targets reply is one small JSON object
 # A feature name, then within a few characters (quotes, ":", "=", ",", "(") a number from 0 to 1.
 _FEATURE_PATTERNS = {
@@ -96,10 +116,19 @@ def _env_float(name, default, low, high):
 KNOWLEDGE_BASE_ID = os.environ.get("KNOWLEDGE_BASE_ID", "").strip()
 MODEL_ID = os.environ.get("MODEL_ID", "").strip()
 NUM_RESULTS = _env_int("NUM_RESULTS", 20, 1, 25)
-PROMPT_PASSAGES = _env_int("PROMPT_PASSAGES", 12, 1, 25)
-MAX_SONGS = _env_int("MAX_SONGS", 6, 1, 12)
-MAX_TOKENS = _env_int("MAX_TOKENS", 800, 100, 4000)
-TEMPERATURE = _env_float("TEMPERATURE", 0.5, 0.0, 1.0)
+CANDIDATE_SONGS = _env_int("CANDIDATE_SONGS", 30, 1, 60)
+NUMBERS_WEIGHT = _env_float("NUMBERS_WEIGHT", 0.6, 0.0, 1.0)
+MAX_SONGS = 8                   # Songs returned to the listener: always 8 (fewer only if fewer candidates qualify)
+MAX_TOKENS = _env_int("MAX_TOKENS", 2500, 100, 4000)
+MODEL_PICKS = 15                # Songs the model scores and returns; its reply stays well under MAX_TOKENS
+TEMPERATURE = _env_float("TEMPERATURE", 0.7, 0.0, 1.0)
+DISTANCE_SCALE = 0.5            # A song this far (root-mean-square) from the targets gets a numbers score of 0
+DEFAULT_FIT = 0.5               # Fit score for a candidate the model returns without a readable one
+# Variety: the 8 songs are drawn at random from the best SAMPLE_POOL, weighted by score, so the
+# same prompt does not always return the same list. A higher PICK_SHARPNESS favors the top scores
+# more strongly (3 makes a 0.8 song about 3.5 times as likely to be picked as a 0.5 song).
+SAMPLE_POOL = 16
+PICK_SHARPNESS = 3
 PROFILE_TABLE = os.environ.get("PROFILE_TABLE", "").strip()
 PROFILE_KEY = os.environ.get("PROFILE_KEY", "").strip() or "userId"
 MAX_USER_ID_CHARS = 100
@@ -202,6 +231,22 @@ def _load_saved_profile(user_id):
         return {}
     nested = item.get("profile")
     return _clean_profile(nested if isinstance(nested, dict) else item)
+
+
+def _profile_text(profile):
+    """The taste profile as plain lines for the model's prompts."""
+    profile_lines = []
+    if profile.get("genres"):
+        profile_lines.append("Genres they like: " + ", ".join(profile["genres"]))
+    if profile.get("artists"):
+        profile_lines.append("Artists they like: " + ", ".join(profile["artists"]))
+    if profile.get("energy"):
+        profile_lines.append("Preferred energy: " + profile["energy"])
+    if profile.get("contexts"):
+        profile_lines.append("They listen while: " + ", ".join(profile["contexts"]))
+    if profile.get("avoid"):
+        profile_lines.append("Avoid: " + ", ".join(profile["avoid"]))
+    return "\n".join(profile_lines) or "No saved preferences."
 
 
 # ----- Bedrock calls -----
@@ -315,7 +360,7 @@ def _estimate_targets(mood, profile):
         reply = _converse(_target_prompt(mood, profile), max_tokens=TARGET_MAX_TOKENS, temperature=0.0)
     except ClientError as err:
         code = err.response.get("Error", {}).get("Code", "ClientError")
-        if code in ("ThrottlingException", "ServiceQuotaExceededException", "TooManyRequestsException"):
+        if code in THROTTLE_CODES:
             raise                                    # The song-picking call would be throttled too
         logger.warning("target estimate failed, searching without targets: %s", code)
         return {}, ""
@@ -351,43 +396,83 @@ def _passage_features(text):
     return _with_mood(features)
 
 
-def _rank_passages(passages, targets):
-    """Closest passages to the targets first. Passages without comparable values keep their order, last."""
-    if not targets:
-        return passages[:PROMPT_PASSAGES]
-    scored, unscored = [], []
-    for index, text in enumerate(passages):
-        values = _passage_features(text)
-        shared = [name for name in targets if name in values]
-        if shared:
-            distance = (sum((values[n] - targets[n]) ** 2 for n in shared) / len(shared)) ** 0.5
-            scored.append((distance, index, text))
-        else:
-            unscored.append(text)
-    scored.sort()
-    logger.info("%d of %d passages had readable feature values", len(scored), len(passages))
-    return ([text for _, _, text in scored] + unscored)[:PROMPT_PASSAGES]
+def _numbers_score(values, targets):
+    """1.0 when the values equal the targets, falling to 0.0 at DISTANCE_SCALE away. None if nothing compares."""
+    shared = [name for name in targets if name in values]
+    if not shared:
+        return None
+    distance = (sum((values[n] - targets[n]) ** 2 for n in shared) / len(shared)) ** 0.5
+    return max(0.0, 1.0 - distance / DISTANCE_SCALE)
+
+
+def _rows_from_passage(text, header):
+    """Reads the tab-separated song rows in a passage. Returns (rows as dicts, header in use).
+
+    A passage can start with the CSV's header row; one that does not (a later chunk of the
+    file) is read with the header seen last, which starts as CSV_COLUMNS. A row cut off at
+    a chunk boundary has the wrong number of cells and is skipped.
+    """
+    rows = []
+    for line in text.splitlines():
+        cells = [cell.strip() for cell in line.split("\t")]
+        if len(cells) < 3:
+            continue
+        lowered = [cell.lower() for cell in cells]
+        if "track_name" in lowered and "valence" in lowered:
+            header = lowered
+            continue
+        if len(cells) == len(header):
+            rows.append(dict(zip(header, cells)))
+    return rows, header
+
+
+def _song_from_row(row):
+    """One candidate song from a CSV row, or None without a title and artist."""
+    title = _clean_text(row.get("track_name"), 150)
+    artist = _clean_text(", ".join(a.strip() for a in (row.get("artists") or "").split(";") if a.strip()), 150)
+    if not title or not artist:
+        return None
+    values = {}
+    for name in FEATURES:
+        value = _clamp_unit(row.get(name))
+        if value is not None:
+            values[name] = value
+    details = "; ".join(f"{column}: {row[column]}" for column in SHOWN_COLUMNS if row.get(column))
+    return {"title": title, "artist": artist, "values": _with_mood(values), "text": f"{title} by {artist} | {details}"}
+
+
+def _candidates(passages, targets):
+    """The songs the model will see, closest to the targets first, each with its numbers score.
+
+    Each CSV row in the passages is its own song (duplicates removed). A passage with no
+    readable rows is kept whole as one candidate, scored by any values written in it, and
+    the model reads the title and artist from it. Songs without readable values (numbers
+    None) keep their search order, after the others (the sort is stable).
+    """
+    songs, seen, header = [], set(), list(CSV_COLUMNS)
+    for text in passages:
+        rows, header = _rows_from_passage(text, header)
+        parsed = [song for song in (_song_from_row(row) for row in rows) if song]
+        if not parsed:
+            songs.append({"title": None, "artist": None, "values": _passage_features(text), "text": text})
+            continue
+        for song in parsed:
+            key = (song["title"].lower(), song["artist"].lower())
+            if key not in seen:
+                seen.add(key)
+                songs.append(song)
+    for song in songs:
+        song["numbers"] = _numbers_score(song["values"], targets) if targets else None
+    readable = sum(1 for song in songs if song["numbers"] is not None)
+    logger.info("%d candidate songs from %d passages, %d with readable values", len(songs), len(passages), readable)
+    songs.sort(key=lambda song: (song["numbers"] is None, -(song["numbers"] or 0.0)))
+    return songs[:CANDIDATE_SONGS]
 
 
 # ----- Song-picking prompt -----
 
-def _profile_text(profile):
-    profile_lines = []
-    if profile.get("genres"):
-        profile_lines.append("Genres they like: " + ", ".join(profile["genres"]))
-    if profile.get("artists"):
-        profile_lines.append("Artists they like: " + ", ".join(profile["artists"]))
-    if profile.get("energy"):
-        profile_lines.append("Preferred energy: " + profile["energy"])
-    if profile.get("contexts"):
-        profile_lines.append("They listen while: " + ", ".join(profile["contexts"]))
-    if profile.get("avoid"):
-        profile_lines.append("Avoid: " + ", ".join(profile["avoid"]))
-    return "\n".join(profile_lines) or "No saved preferences."
-
-
-def _build_prompt(mood, profile, passages, targets):
-    numbered = "\n\n".join(f"[{i}] {text}" for i, text in enumerate(passages, start=1))
+def _build_prompt(mood, profile, candidates, targets):
+    numbered = "\n".join(f"[{i}] {item['text']}" for i, item in enumerate(candidates, start=1))
     if targets:
         target_lines = "\n".join(f"{name}: {targets[name]:.2f}" for name in FEATURES if name in targets)
         target_block = f"""
@@ -395,20 +480,19 @@ def _build_prompt(mood, profile, passages, targets):
 {target_lines}
 </target_values>
 
-Each song's valence, energy, and mood values (0.0-1.0) are in its passage:
+These are the estimated valence, energy, and mood values (0.0-1.0) for this listener:
 {FEATURE_DESCRIPTIONS}
-The target values are the best estimate of what fits this listener. Prefer songs whose values are closest
-to the targets, ideally within about 0.15 of each. A song further away needs a strong reason, such as an
-artist or genre the profile says they like.
+How close each song's values are to these targets is already scored separately, so do not score that again.
 """
     else:
         target_block = ""
 
-    return f"""You recommend songs for a listener's mood. Use only the songs in the passages below.
+    return f"""You help recommend songs for a listener's mood. The candidate songs are listed below, one per
+number, with their genre and audio values.
 
-<passages>
+<candidates>
 {numbered}
-</passages>
+</candidates>
 
 <listener_mood>
 {mood}
@@ -418,12 +502,16 @@ artist or genre the profile says they like.
 {_profile_text(profile)}
 </taste_profile>
 {target_block}
-Pick up to {MAX_SONGS} songs from the passages that best fit the mood and the taste profile.
-Never include a song or artist the profile says to avoid. Do not make up songs that are not in the passages.
-If no passage fits, return an empty "songs" list.
+Choose the {MODEL_PICKS} candidates that suit this listener best (fewer if there are fewer; if a numbered item
+lists several songs, pick songs from it), and give each a "fit" score from 0.0 to 1.0: your own judgment of how
+well the song suits this listener right now, beyond any numbers. Consider the feeling and situation in their
+request, the song's style, genre, and theme, the artists and genres in their taste profile, and whether it
+would be a welcome, fresh discovery for them. Be a little creative, and use the whole range of scores. Leave
+out songs by an artist or in a genre the profile says to avoid. Use the title and artist exactly as they
+appear in the list. Keep each reason under 15 words.
 
-Answer with only a JSON object, no other text, in exactly this form:
-{{"moodTag": "<one of: {', '.join(sorted(MOOD_TAGS))}>", "songs": [{{"title": "<song title>", "artist": "<artist name>", "reason": "<one short sentence on why it fits>"}}]}}"""
+Answer with only a JSON object, no other text, in exactly this form, with at most {MODEL_PICKS} songs:
+{{"moodTag": "<one of: {', '.join(sorted(MOOD_TAGS))}>", "songs": [{{"id": <candidate number>, "title": "<song title>", "artist": "<artist name>", "fit": <0.0-1.0>, "reason": "<under 15 words on why it fits>"}}]}}"""
 
 
 def _converse(prompt, max_tokens=None, temperature=None):
@@ -438,6 +526,9 @@ def _converse(prompt, max_tokens=None, temperature=None):
             "temperature": TEMPERATURE if temperature is None else temperature,
         },
     )
+    if response.get("stopReason") == "max_tokens":
+        logger.warning("model reply hit the %d-token output limit and was cut off",
+                       MAX_TOKENS if max_tokens is None else max_tokens)
     content = (((response.get("output") or {}).get("message") or {}).get("content")) or []
     return "".join(block.get("text", "") for block in content if isinstance(block, dict)).strip()
 
@@ -460,30 +551,87 @@ def _parse_json(text):
     return None
 
 
-def _clean_songs(data):
+def _salvage_songs(text):
+    """For a reply cut off partway: keeps every song entry that arrived complete. None if there are none."""
+    start = text.find('"songs"')
+    if start == -1:
+        return None
+    songs = []
+    for match in re.finditer(r"\{[^{}]*\}", text[start:]):      # Song entries hold no nested objects
+        try:
+            item = json.loads(match.group(0))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(item, dict) and item.get("title"):
+            songs.append(item)
+    if not songs:
+        return None
+    tag = re.search(r'"moodTag"\s*:\s*"([^"]*)"', text)
+    return {"moodTag": tag.group(1) if tag else "", "songs": songs}
+
+
+def _passage_id(value, count):
+    """The model's 1-based passage number as a 0-based index, or None."""
+    if isinstance(value, bool):
+        return None
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        return None
+    return number - 1 if 1 <= number <= count else None
+
+
+def _pick_songs(ranked):
+    """Draws MAX_SONGS from the best SAMPLE_POOL of (score, song), weighted by score. Returns songs, best first."""
+    pool = ranked[:SAMPLE_POOL]
+    if len(pool) <= MAX_SONGS:
+        return [song for _, song in pool]
+    picked = []
+    for _ in range(MAX_SONGS):
+        weights = [(score + 0.05) ** PICK_SHARPNESS for score, _ in pool]   # +0.05: a 0 score can still be drawn
+        index = random.choices(range(len(pool)), weights=weights)[0]
+        picked.append(pool.pop(index))
+    picked.sort(key=lambda entry: -entry[0])
+    return [song for _, song in picked]
+
+
+def _blend_songs(data, candidates, profile):
+    """Combines the numbers score and the model's fit score and picks the songs. None if the reply has no song list."""
     songs_in = data.get("songs") if isinstance(data, dict) else data
     if not isinstance(songs_in, list):
         return None
-    songs, seen = [], set()
+    # The numbers count only when some candidate has readable values; otherwise the fit decides alone.
+    weight = NUMBERS_WEIGHT if any(c["numbers"] is not None for c in candidates) else 0.0
+    avoid = {value.lower() for value in profile.get("avoid", [])}
+
+    ranked, seen = [], set()
     for item in songs_in:
         if not isinstance(item, dict):
             continue
-        title = _clean_text(item.get("title"), 150)
-        artist = _clean_text(item.get("artist"), 150)
+        index = _passage_id(item.get("id"), len(candidates))
+        candidate = candidates[index] if index is not None else {}
+        # A candidate read from a CSV row has its exact title and artist; otherwise use the model's.
+        title = candidate.get("title") or _clean_text(item.get("title"), 150)
+        artist = candidate.get("artist") or _clean_text(item.get("artist"), 150)
         if not title or not artist:
+            continue
+        if avoid & {name.strip().lower() for name in artist.split(",")} or artist.lower() in avoid:
             continue
         key = (title.lower(), artist.lower())
         if key in seen:
             continue
         seen.add(key)
+        numbers = candidate.get("numbers")
+        fit = _clamp_unit(item.get("fit"))
+        fit = DEFAULT_FIT if fit is None else fit
+        score = weight * (numbers or 0.0) + (1.0 - weight) * fit
         song = {"title": title, "artist": artist}
         reason = _clean_text(item.get("reason"), 200)
         if reason:
             song["reason"] = reason
-        songs.append(song)
-        if len(songs) >= MAX_SONGS:
-            break
-    return songs
+        ranked.append((score, song))
+    ranked.sort(key=lambda entry: -entry[0])         # Stable: equal scores keep the model's order
+    return _pick_songs(ranked)
 
 
 # ----- Handler -----
@@ -515,11 +663,15 @@ def lambda_handler(event, context):
         logger.info("retrieved %d passages for a %d-character mood", len(passages), len(mood))
         if not passages:
             return _response(200, {"songs": []})
-        passages = _rank_passages(passages, targets)
+        candidates = _candidates(passages, targets)
 
-        reply = _converse(_build_prompt(mood, profile, passages, targets))
+        reply = _converse(_build_prompt(mood, profile, candidates, targets))
         parsed = _parse_json(reply)
-        songs = _clean_songs(parsed)
+        if parsed is None:
+            parsed = _salvage_songs(reply)
+            if parsed is not None:
+                logger.warning("model reply was cut off; kept the %d complete song entries", len(parsed["songs"]))
+        songs = _blend_songs(parsed, candidates, profile)
         if songs is None:
             logger.warning("model reply was not the expected JSON (%d characters)", len(reply))
             return _response(502, {"error": "Couldn't read the recommendations. Try again."})
@@ -537,7 +689,7 @@ def lambda_handler(event, context):
     except ClientError as err:
         code = err.response.get("Error", {}).get("Code", "ClientError")
         logger.error("Bedrock call failed: %s: %s", code, err.response.get("Error", {}).get("Message", ""))
-        if code in ("ThrottlingException", "ServiceQuotaExceededException", "TooManyRequestsException"):
+        if code in THROTTLE_CODES:
             return _response(429, {"error": "Too many searches right now. Try again in a moment."})
         return _response(502, {"error": "The recommender had a problem. Try again."})
     except BotoCoreError as err:
