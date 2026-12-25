@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-23T03:12:25Z",
+  "fetchedAt": "2026-12-25T20:21:30Z",
   "source": "https://www.billboard.com/charts/",
   "note": "Parsed from Billboard's public chart pages. Spotify links are exact track URLs when SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET are set, otherwise a Spotify search for the title and artist.",
   "charts": {
