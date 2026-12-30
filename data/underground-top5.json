@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T20:21:33Z",
+  "fetchedAt": "2026-12-30T03:21:32Z",
   "source": "Spotify Fresh Finds Hip-Hop",
   "sourceUrl": "https://open.spotify.com/playlist/37i9dQZF1DWW4igXXl2Qkp",
   "note": "Top 5 on Spotify's editorial Fresh Finds Hip-Hop playlist: new hip-hop from independent artists.",
@@ -16,7 +16,7 @@
       "title": "Floor",
       "artist": "Trim",
       "spotifyUrl": "https://open.spotify.com/track/6Oea18ZwpdpWOV5cPpdsPo",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02fe7f579694b0792c75b2d213"
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02fe7f579694b0792c75b2d213"
     },
     {
       "rank": 3,
@@ -37,7 +37,7 @@
       "title": "MONDAY TO SUNDAY",
       "artist": "Mark Lux, Kalan.FrFr",
       "spotifyUrl": "https://open.spotify.com/track/6SLgQQSONZBJcRJj2NU01D",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0246fec4b724ce41c97d55a9dc"
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0246fec4b724ce41c97d55a9dc"
     }
   ]
 }
