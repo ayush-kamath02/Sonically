@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T20:21:30Z",
+  "fetchedAt": "2026-12-30T03:21:28Z",
   "source": "https://www.billboard.com/charts/",
   "note": "Parsed from Billboard's public chart pages. Spotify links are exact track URLs when SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET are set, otherwise a Spotify search for the title and artist.",
   "charts": {
@@ -9,7 +9,7 @@
       "name": "Billboard Hot 100",
       "slug": "hot-100",
       "url": "https://www.billboard.com/charts/hot-100/",
-      "date": "2026-12-26",
+      "date": "2027-01-02",
       "songs": [
         {
           "rank": 1,
@@ -20,24 +20,24 @@
         },
         {
           "rank": 2,
-          "title": "Jingle Bell Rock",
-          "artist": "Bobby Helms",
-          "image": "https://charts-static.billboard.com/img/1958/12/bobby-helms-elv-jinglebellrock-dkg-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Jingle%20Bell%20Rock%20Bobby%20Helms"
-        },
-        {
-          "rank": 3,
           "title": "Last Christmas",
           "artist": "Wham!",
           "image": "https://charts-static.billboard.com/img/1998/01/wham-pyz-lastchristmas-xhm-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/Last%20Christmas%20Wham%21"
         },
         {
-          "rank": 4,
+          "rank": 3,
           "title": "Rockin' Around The Christmas Tree",
           "artist": "Brenda Lee",
           "image": "https://charts-static.billboard.com/img/1960/12/brenda-lee-we3-rockinaroundthechristmastree-lnw-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/Rockin%27%20Around%20The%20Christmas%20Tree%20Brenda%20Lee"
+        },
+        {
+          "rank": 4,
+          "title": "Jingle Bell Rock",
+          "artist": "Bobby Helms",
+          "image": "https://charts-static.billboard.com/img/1958/12/bobby-helms-elv-jinglebellrock-dkg-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Jingle%20Bell%20Rock%20Bobby%20Helms"
         },
         {
           "rank": 5,
@@ -89,7 +89,7 @@
       "name": "Hot Rap Songs",
       "slug": "rap-song",
       "url": "https://www.billboard.com/charts/rap-song/",
-      "date": "2026-12-26",
+      "date": "2027-01-02",
       "songs": [
         {
           "rank": 1,
@@ -100,17 +100,17 @@
         },
         {
           "rank": 2,
-          "title": "MSG",
-          "artist": "Don Toliver Featuring SZA",
-          "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/MSG%20Don%20Toliver%20Featuring%20SZA"
-        },
-        {
-          "rank": 3,
           "title": "Dead Fresh",
           "artist": "Lil Baby",
           "image": "https://charts-static.billboard.com/img/2026/07/lilbaby-kyx-deadfresh-hs7-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/Dead%20Fresh%20Lil%20Baby"
+        },
+        {
+          "rank": 3,
+          "title": "MSG",
+          "artist": "Don Toliver Featuring SZA",
+          "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/MSG%20Don%20Toliver%20Featuring%20SZA"
         },
         {
           "rank": 4,
@@ -121,45 +121,45 @@
         },
         {
           "rank": 5,
+          "title": "Give It All",
+          "artist": "BigXthaPlug",
+          "image": "https://charts-static.billboard.com/img/2023/02/bigxthaplug-nhl-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Give%20It%20All%20BigXthaPlug"
+        },
+        {
+          "rank": 6,
+          "title": "Cold Shoulder",
+          "artist": "Drake, Don Toliver & Yebba",
+          "image": "https://charts-static.billboard.com/img/2009/04/drake-v3o-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Cold%20Shoulder%20Drake%2C%20Don%20Toliver%20%26%20Yebba"
+        },
+        {
+          "rank": 7,
           "title": "Party With The Boys",
           "artist": "Don Toliver",
           "image": "https://charts-static.billboard.com/img/2026/11/party-with-the-boys---singlevp6-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/Party%20With%20The%20Boys%20Don%20Toliver"
         },
         {
-          "rank": 6,
-          "title": "Donchella",
-          "artist": "Don Toliver",
-          "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Donchella%20Don%20Toliver"
-        },
-        {
-          "rank": 7,
-          "title": "$100,000,000",
-          "artist": "Don Toliver",
-          "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/%24100%2C000%2C000%20Don%20Toliver"
-        },
-        {
           "rank": 8,
-          "title": "Centerstage",
-          "artist": "Don Toliver Featuring Roy Blair",
-          "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Centerstage%20Don%20Toliver%20Featuring%20Roy%20Blair"
-        },
-        {
-          "rank": 9,
           "title": "2 Much $",
           "artist": "Don Toliver Featuring The-Dream",
           "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/2%20Much%20%24%20Don%20Toliver%20Featuring%20The-Dream"
         },
         {
+          "rank": 9,
+          "title": "AH HA",
+          "artist": "Cardi B",
+          "image": "https://charts-static.billboard.com/img/2026/08/cardi-b-tfu-ahha-qbx-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/AH%20HA%20Cardi%20B"
+        },
+        {
           "rank": 10,
-          "title": "Cold Shoulder",
-          "artist": "Drake, Don Toliver & Yebba",
-          "image": "https://charts-static.billboard.com/img/2009/04/drake-v3o-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Cold%20Shoulder%20Drake%2C%20Don%20Toliver%20%26%20Yebba"
+          "title": "$100,000,000",
+          "artist": "Don Toliver",
+          "image": "https://charts-static.billboard.com/img/2019/12/dontoliver-r01-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/%24100%2C000%2C000%20Don%20Toliver"
         }
       ]
     },
@@ -169,7 +169,7 @@
       "name": "Pop Airplay",
       "slug": "pop-songs",
       "url": "https://www.billboard.com/charts/pop-songs/",
-      "date": "2026-12-26",
+      "date": "2027-01-02",
       "songs": [
         {
           "rank": 1,
@@ -201,17 +201,17 @@
         },
         {
           "rank": 5,
-          "title": "Babydoll",
-          "artist": "Dominic Fike",
-          "image": "https://charts-static.billboard.com/img/2024/03/dominicfike-0xp-babydoll-6x7-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Babydoll%20Dominic%20Fike"
-        },
-        {
-          "rank": 6,
           "title": "Housewife",
           "artist": "Tate McRae",
           "image": "https://charts-static.billboard.com/img/2026/10/housewife---singlebzk-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/Housewife%20Tate%20McRae"
+        },
+        {
+          "rank": 6,
+          "title": "Babydoll",
+          "artist": "Dominic Fike",
+          "image": "https://charts-static.billboard.com/img/2024/03/dominicfike-0xp-babydoll-6x7-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Babydoll%20Dominic%20Fike"
         },
         {
           "rank": 7,
@@ -222,24 +222,24 @@
         },
         {
           "rank": 8,
-          "title": "Boston",
-          "artist": "Stella Lefty",
-          "image": "https://charts-static.billboard.com/img/2026/04/stellalefty-5ru-boston-97g-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Boston%20Stella%20Lefty"
-        },
-        {
-          "rank": 9,
           "title": "Ain't In LA",
           "artist": "ADELA",
           "image": "https://charts-static.billboard.com/img/2026/05/adela-5nc-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/Ain%27t%20In%20LA%20ADELA"
         },
         {
-          "rank": 10,
+          "rank": 9,
           "title": "Hate That I Made You Love Me",
           "artist": "Ariana Grande",
           "image": "https://charts-static.billboard.com/img/2026/06/ariana-grande-i9s-hatethatimadeyouloveme-jv1-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/Hate%20That%20I%20Made%20You%20Love%20Me%20Ariana%20Grande"
+        },
+        {
+          "rank": 10,
+          "title": "Boston",
+          "artist": "Stella Lefty",
+          "image": "https://charts-static.billboard.com/img/2026/04/stellalefty-5ru-boston-97g-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Boston%20Stella%20Lefty"
         }
       ]
     },
@@ -249,7 +249,7 @@
       "name": "Hot Country Songs",
       "slug": "country-songs",
       "url": "https://www.billboard.com/charts/country-songs/",
-      "date": "2026-12-26",
+      "date": "2027-01-02",
       "songs": [
         {
           "rank": 1,
@@ -288,17 +288,17 @@
         },
         {
           "rank": 6,
-          "title": "Loving Life Again",
-          "artist": "Ella Langley",
-          "image": "https://charts-static.billboard.com/img/2023/06/ellalangley-0yx-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Loving%20Life%20Again%20Ella%20Langley"
-        },
-        {
-          "rank": 7,
           "title": "Been By Now",
           "artist": "Morgan Wallen",
           "image": "https://charts-static.billboard.com/img/2026/08/morgan-wallen-eos-beenbynow-r3j-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/Been%20By%20Now%20Morgan%20Wallen"
+        },
+        {
+          "rank": 7,
+          "title": "Loving Life Again",
+          "artist": "Ella Langley",
+          "image": "https://charts-static.billboard.com/img/2023/06/ellalangley-0yx-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Loving%20Life%20Again%20Ella%20Langley"
         },
         {
           "rank": 8,
@@ -309,17 +309,17 @@
         },
         {
           "rank": 9,
-          "title": "Rethink Some Things",
-          "artist": "Luke Combs",
-          "image": "https://charts-static.billboard.com/img/2026/04/luke-combs-vjy-180x180.jpg",
-          "spotifyUrl": "https://open.spotify.com/search/Rethink%20Some%20Things%20Luke%20Combs"
-        },
-        {
-          "rank": 10,
           "title": "I Can't Love You Anymore",
           "artist": "Ella Langley & Morgan Wallen",
           "image": "https://charts-static.billboard.com/img/2026/05/ellalangley-0yx-icantloveyouanymore-iam-180x180.jpg",
           "spotifyUrl": "https://open.spotify.com/search/I%20Can%27t%20Love%20You%20Anymore%20Ella%20Langley%20%26%20Morgan%20Wallen"
+        },
+        {
+          "rank": 10,
+          "title": "Rethink Some Things",
+          "artist": "Luke Combs",
+          "image": "https://charts-static.billboard.com/img/2026/04/luke-combs-vjy-180x180.jpg",
+          "spotifyUrl": "https://open.spotify.com/search/Rethink%20Some%20Things%20Luke%20Combs"
         }
       ]
     }
